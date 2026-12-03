@@ -16,7 +16,6 @@ router.post('/', protect, async (req, res) => {
     res.status(201).json({ success: true, message: 'Booking confirm ho gayi! ✅', booking });
   } catch (error) {
 
-
     res.status(500).json({ success: false, message: error.message });
   }
 });
@@ -37,9 +36,6 @@ router.get('/my', protect, async (req, res) => {
       .populate('worker')
       .populate('employer', 'name phone city companyName')
 
-
-
-      
       .sort({ createdAt: -1 });
 
     res.json({ success: true, bookings });
